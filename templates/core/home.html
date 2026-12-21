@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}POMELO — Modern Objects &amp; Playful Living{% endblock %}
+
+{% block content %}
+<!-- 3. Asymmetric Editorial Hero Section -->
+<section class="hero-section">
+  <div class="hero-blob hero-blob--blush" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob--gold" aria-hidden="true"></div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-eyebrow" data-hero-reveal>
+        <span class="pill-tag"><i data-lucide="sparkles" width="13" height="13"></i> Autumn Studio Drop · 2026</span>
+      </div>
+
+      <h1 class="hero-title" data-hero-reveal>
+        <span class="hero-line">Objects that</span>
+        <span class="hero-line">spark <span class="editorial-italic accent-orange">warm joy</span></span>
+        <span class="hero-line">every day.</span>
+      </h1>
+
+      <p class="hero-subtitle" data-hero-reveal>
+        Sculptural lighting, hand-glazed ceramics, botanical scents, and tactile textiles — thoughtfully designed in our bold five-color studio palette.
+      </p>
+
+      <div class="hero-ctas" data-hero-reveal>
+        <a href="{% url 'products:list' %}" class="btn btn-primary btn-lg">
+          Shop the Collection <i data-lucide="arrow-up-right"></i>
+        </a>
+        <a href="#trending" class="btn btn-secondary btn-lg">
+          Trending Picks
+        </a>
+      </div>
+
+      <div class="hero-trust-row" data-hero-reveal>
+        <div class="hero-trust-item">
+          <strong>{{ total_products }}+</strong>
+          <span>Curated objects</span>
+        </div>
+        <div class="hero-trust-item">
+          <strong>4.9 ★</strong>
+          <span>Studio average</span>
+        </div>
+        <div class="hero-trust-item">
+          <strong>Free</strong>
+          <span>Over ${{ free_shipping_threshold }}</span>
+        </div>
+      </div>
+
+      <a href="#categories" class="scroll-indicator" data-hero-reveal>
+        <i data-lucide="arrow-down" width="14" height="14"></i> Scroll to explore
+      </a>
+    </div>
+
+    <div class="hero-visual" data-hero-reveal>
+      <div class="hero-frame">
+        <img src="{% static 'images/hero_editorial.jpg' %}" alt="Curated POMELO still-life featuring the Solis Mushroom Lamp, Blush Amphora Vase, and Neroli Candle" />
+      </div>
+
+      <div class="hero-float-card">
+        <div class="hero-float-dot"><i data-lucide="flame" width="17" height="17"></i></div>
+        <div>
+          <strong>Solis Lamp</strong>
+          <small>Most-loved this week · $148</small>
+        </div>
+      </div>
+
+      <div class="hero-sticker" aria-hidden="true">
+        <strong>NEW<br/>DROP</strong>
+        <span>Small Batch</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Infinite Editorial Marquee Ticker -->
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Sculptural Lighting <span class="marquee-star">✦</span></span>
+    <span class="marquee-item">Hand-Glazed Ceramics <span class="marquee-star">✦</span></span>
+    <span class="marquee-item">Free Delivery Over ${{ free_shipping_threshold }} <span class="marquee-star">✦</span></span>
+    <span class="marquee-item">Playful Modern Luxury <span class="marquee-star">✦</span></span>
+    <span class="marquee-item">Botanical Soy Fragrance <span class="marquee-star">✦</span></span>
+    <span class="marquee-item">Sculptural Lighting <span class="marquee-star">✦</span></span>
+    <span class="marquee-item">Hand-Glazed Ceramics <span class="marquee-star">✦</span></span>
+    <span class="marquee-item">Free Delivery Over ${{ free_shipping_threshold }} <span class="marquee-star">✦</span></span>
+    <span class="marquee-item">Playful Modern Luxury <span class="marquee-star">✦</span></span>
+    <span class="marquee-item">Botanical Soy Fragrance <span class="marquee-star">✦</span></span>
+  </div>
+</div>
+
+<!-- 4. Featured Categories (Asymmetric Grid) -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-header" data-scroll-reveal>
+      <div>
+        <span class="pill-tag pill-tag--blush">Shop by Mood</span>
+        <h2 class="section-title">Featured <span class="editorial-italic">categories</span></h2>
+      </div>
+      <a href="{% url 'products:list' %}" class="btn btn-ghost btn-sm">
+        Browse All <i data-lucide="arrow-right" width="16" height="16"></i>
+      </a>
+    </div>
+
+    <div class="categories-grid" data-stagger-grid>
+      {% for cat in categories %}
+        <a href="{{ cat.get_absolute_url }}" class="category-tile">
+          <div class="category-tile-top">
+            <span class="category-count">{{ cat.product_count }} Object{{ cat.product_count|pluralize }}</span>
+            <span class="category-arrow"><i data-lucide="arrow-up-right" width="18" height="18"></i></span>
+          </div>
+          <div>
+            <h3>{{ cat.name }}</h3>
+            <p>{{ cat.description }}</p>
+          </div>
+          <div class="category-orb" aria-hidden="true"></div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 5. Trending Products -->
+<section class="section section--blush" id="trending">
+  <div class="container">
+    <div class="section-header" data-scroll-reveal>
+      <div>
+        <span class="pill-tag pill-tag--rose">Collector Favorites</span>
+        <h2 class="section-title">Trending <span class="editorial-italic">right now</span></h2>
+      </div>
+      <a href="{% url 'products:list' %}?sort=rating" class="btn btn-secondary btn-sm">
+        See Top Rated <i data-lucide="arrow-right" width="16" height="16"></i>
+      </a>
+    </div>
+
+    <div class="products-grid" data-stagger-grid>
+      {% for product in trending_products %}
+        {% include "includes/product_card.html" with product=product %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 6. New Arrivals (Horizontal Editorial Showcase) -->
+<section class="section" id="new-arrivals">
+  <div class="container">
+    <div class="section-header" data-scroll-reveal>
+      <div>
+        <span class="pill-tag">Fresh From the Kiln</span>
+        <h2 class="section-title">New <span class="editorial-italic">arrivals</span></h2>
+        <p class="section-desc">Swipe across our newest small-batch releases designed to brighten worktables, shelves, and morning rituals.</p>
+      </div>
+      <a href="{% url 'products:list' %}?sort=newest" class="btn btn-ghost btn-sm">
+        View All New <i data-lucide="arrow-right" width="16" height="16"></i>
+      </a>
+    </div>
+
+    <div class="products-scroll-row" data-stagger-grid>
+      {% for product in new_arrivals %}
+        {% include "includes/product_card.html" with product=product %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 7. Promotional Banner -->
+<section class="section" style="padding-top:1rem;">
+  <div class="container" data-scroll-reveal>
+    <div class="promo-banner">
+      <div>
+        <span class="pill-tag" style="background:var(--color-paper);">Limited Studio Event</span>
+        <h2>Curate a corner that glows <span class="editorial-italic">warmer.</span></h2>
+        <p>Pair any sculptural lamp with a ceramic vessel or soy candle and enjoy complimentary studio delivery above ${{ free_shipping_threshold }}.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
+          <a href="{% url 'products:list' %}?category=lighting" class="btn btn-gold btn-lg">
+            Shop Lighting <i data-lucide="arrow-right"></i>
+          </a>
+          <a href="{% url 'products:list' %}" class="btn btn-secondary btn-lg">Explore Bundles</a>
+        </div>
+      </div>
+
+      <div class="promo-visual-card">
+        <span style="font-family:var(--font-display);font-size:0.8rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">Welcome Offer (Demo)</span>
+        <div class="promo-percent">10%</div>
+        <strong style="font-family:var(--font-display);font-size:1.15rem;">Off Your First Story</strong>
+        <div class="promo-code-box">WARM10</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Brand Storytelling Section -->
+<section class="section section--paper" id="story">
+  <div class="container story-grid">
+    <div class="story-collage" data-scroll-reveal>
+      <div class="story-img-card">
+        <img src="{% static 'images/story_ceramics.jpg' %}" alt="Hand-glazed rose pink scalloped ceramic bowl" loading="lazy" />
+      </div>
+      <div class="story-img-card story-img-card--offset">
+        <img src="{% static 'images/story_textiles.jpg' %}" alt="Rose and blush checkerboard merino wool throw" loading="lazy" />
+      </div>
+    </div>
+
+    <div data-scroll-reveal>
+      <span class="pill-tag pill-tag--blush">Our Philosophy</span>
+      <h2 class="section-title">Color is our <span class="editorial-italic">love language.</span></h2>
+      <p style="margin-top:1.2rem;color:var(--color-ink-soft);font-size:1.05rem;line-height:1.75;">
+        We started POMELO to push back against beige uniformity. Every object in our catalog begins with tactile material studies — glossy kiln-fired glazes, brushed solid brass, fluted amber glass, and superfine merino wool — harmonized strictly around five joyful pigments.
+      </p>
+      <p style="margin-top:0.9rem;color:var(--color-ink-soft);font-size:1.02rem;line-height:1.75;">
+        Designed to be mixed, layered, and cherished for years rather than seasons.
+      </p>
+
+      <div class="story-stats">
+        <div class="story-stat">
+          <strong>5</strong>
+          <span>Signature pigments</span>
+        </div>
+        <div class="story-stat">
+          <strong>100%</strong>
+          <span>Small-batch craft</span>
+        </div>
+        <div class="story-stat">
+          <strong>24h</strong>
+          <span>Studio dispatch</span>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem;">
+        <a href="{% url 'products:list' %}" class="btn btn-rose">
+          Discover the Studio <i data-lucide="arrow-up-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Best-Selling Products -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" data-scroll-reveal>
+      <div>
+        <span class="pill-tag pill-tag--orange">Most Collected</span>
+        <h2 class="section-title">Best-selling <span class="editorial-italic">icons</span></h2>
+      </div>
+      <a href="{% url 'products:list' %}" class="btn btn-ghost btn-sm">
+        Shop Full Catalog <i data-lucide="arrow-right" width="16" height="16"></i>
+      </a>
+    </div>
+
+    <div class="products-grid" data-stagger-grid>
+      {% for product in bestsellers %}
+        {% include "includes/product_card.html" with product=product %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 10. Newsletter Section (Mock Interactive Functionality) -->
+<section class="section" style="padding-top:1rem;">
+  <div class="container" data-scroll-reveal>
+    <div class="newsletter-box">
+      <span class="pill-tag" style="background:var(--color-gold);">Studio Dispatch</span>
+      <h2>Get early access to <span class="editorial-italic">color drops.</span></h2>
+      <p>Join our weekly editorial note for kiln previews, styling notes, and members-only releases. Demo signup — no real emails are sent.</p>
+      <form id="newsletter-form" action="{% url 'core:newsletter_subscribe' %}" method="post" class="newsletter-form">
+        {% csrf_token %}
+        <label for="newsletter-email" class="sr-only">Email address</label>
+        <input id="newsletter-email" type="email" name="email" placeholder="you@example.com" required />
+        <button type="submit" class="btn btn-primary">
+          Join the List <i data-lucide="send" width="16" height="16"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

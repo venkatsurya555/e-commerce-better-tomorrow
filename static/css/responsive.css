@@ -1,0 +1,192 @@
+/* ============================================================================
+   POMELO — Responsive Breakpoints (Laptop, Tablet, Mobile)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .products-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-float-card {
+    right: 8px;
+    top: 12px;
+  }
+}
+
+@media (max-width: 960px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-grid,
+  .detail-grid,
+  .story-grid,
+  .promo-banner,
+  .cart-layout,
+  .checkout-layout,
+  .order-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-gallery,
+  .summary-card {
+    position: static;
+  }
+
+  .hero-sticker {
+    left: 10px;
+    bottom: -18px;
+    width: 98px;
+    height: 98px;
+  }
+
+  .category-tile:nth-child(n) {
+    grid-column: span 6;
+  }
+
+  .category-tile:nth-child(5) {
+    grid-column: span 12;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .promo-visual-card {
+    transform: rotate(0deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .products-grid,
+  .products-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  /* Touch-friendly always-accessible quick-add */
+  .quick-add-bar {
+    opacity: 1;
+    transform: translateY(0);
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .quick-add-bar .btn {
+    padding: 0.52rem 0.7rem;
+    font-size: 0.76rem;
+  }
+
+  .product-card-body {
+    padding: 0.85rem 0.9rem 1rem;
+  }
+
+  .product-card-title {
+    font-size: 0.96rem;
+  }
+
+  .category-tile:nth-child(n) {
+    grid-column: span 12;
+    min-height: 170px;
+  }
+
+  .cart-item-card {
+    grid-template-columns: 82px 1fr;
+  }
+
+  .cart-item-img {
+    width: 82px;
+    height: 82px;
+  }
+
+  .cart-item-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--color-line);
+  }
+
+  .form-grid,
+  .payment-options,
+  .confirm-meta-grid,
+  .order-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .order-progress-card {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .order-item-row {
+    grid-template-columns: 52px 1fr;
+  }
+
+  .order-item-thumb {
+    width: 52px;
+    height: 52px;
+  }
+
+  .order-item-total {
+    grid-column: 1 / -1;
+    text-align: right;
+    padding-top: 0.45rem;
+    border-top: 1px dashed var(--color-line-strong);
+  }
+
+  .story-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+  }
+
+  .hero-float-card {
+    display: none;
+  }
+
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .toast {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --nav-height: 66px;
+  }
+
+  .brand-logo {
+    font-size: 1.2rem;
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .detail-actions .btn:not([data-wishlist-btn]) {
+    width: 100%;
+  }
+
+  .catalog-search-form {
+    max-width: 100%;
+  }
+}

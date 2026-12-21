@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Your Shopping Bag — POMELO{% endblock %}
+
+{% block content %}
+<section class="catalog-header">
+  <div class="container">
+    <span class="pill-tag">Studio Bag</span>
+    <h1>Your <span class="editorial-italic">bag</span> ({{ cart.item_count }})</h1>
+  </div>
+</section>
+
+<div class="container">
+  {% if cart.items %}
+    <div class="cart-layout">
+      <div class="cart-items-list">
+        {% for item in cart.items %}
+          <div class="cart-item-card">
+            <a href="{{ item.url }}" class="cart-item-img">
+              <img src="{{ item.image_url }}" alt="{{ item.name }}" />
+            </a>
+
+            <div class="cart-item-info">
+              <div style="font-family:var(--font-display);font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--color-rose);margin-bottom:0.2rem;">
+                {{ item.category_name }}
+              </div>
+              <h3><a href="{{ item.url }}">{{ item.name }}</a></h3>
+              <p class="meta tabular-nums">${{ item.unit_price }} each · {{ item.stock }} in stock</p>
+
+              <form action="{% url 'cart:update' item.product_id %}" method="post" style="display:inline-flex;align-items:center;gap:0.6rem;">
+                {% csrf_token %}
+                <div class="qty-stepper qty-stepper--sm">
+                  <button type="button" data-stepper-btn="-1" data-auto-submit="true" aria-label="Decrease quantity">−</button>
+                  <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.stock }}" aria-label="Quantity" />
+                  <button type="button" data-stepper-btn="1" data-auto-submit="true" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="submit" class="btn btn-ghost btn-sm">Update</button>
+              </form>
+            </div>
+
+            <div class="cart-item-actions">
+              <strong class="tabular-nums" style="font-family:var(--font-display);font-size:1.25rem;">${{ item.line_total }}</strong>
+              <form action="{% url 'cart:remove' item.product_id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="remove-btn">
+                  <i data-lucide="trash-2" width="15" height="15"></i> Remove
+                </button>
+              </form>
+            </div>
+          </div>
+        {% endfor %}
+
+        <div style="margin-top:0.5rem;">
+          <a href="{% url 'products:list' %}" class="btn btn-ghost">
+            <i data-lucide="arrow-left" width="16" height="16"></i> Continue Shopping
+          </a>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <aside class="summary-card">
+        <h2>Order Summary</h2>
+
+        <div class="shipping-progress">
+          {% if cart.remaining_for_free <= 0 %}
+            <p><strong>Unlocked!</strong> Complimentary studio delivery applied.</p>
+          {% else %}
+            <p>Add <strong>${{ cart.remaining_for_free }}</strong> more for free delivery.</p>
+          {% endif %}
+          <div class="progress-track">
+            <div class="progress-fill" style="width:{{ cart.free_shipping_progress }}%;"></div>
+          </div>
+        </div>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong class="tabular-nums">${{ cart.subtotal }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Delivery Fee</span>
+          <strong class="tabular-nums">{% if cart.delivery_fee == 0 %}FREE{% else %}${{ cart.delivery_fee }}{% endif %}</strong>
+        </div>
+        <div class="summary-row summary-row--total">
+          <span>Final Total</span>
+          <span class="tabular-nums">${{ cart.total }}</span>
+        </div>
+
+        <p style="font-size:0.8rem;color:var(--color-ink-muted);margin:0.75rem 0 1.25rem;">
+          Totals are always verified server-side from live catalog prices.
+        </p>
+
+        <a href="{% url 'orders:checkout' %}" class="btn btn-primary btn-lg btn-block">
+          Proceed to Checkout <i data-lucide="arrow-right"></i>
+        </a>
+      </aside>
+    </div>
+  {% else %}
+    <div class="empty-state" style="margin:3rem auto 5rem;">
+      <div class="empty-state-icon"><i data-lucide="shopping-bag" width="28" height="28"></i></div>
+      <h3>Your shopping bag is empty</h3>
+      <p>Looks like you haven’t picked any studio objects yet.</p>
+      <a href="{% url 'products:list' %}" class="btn btn-primary btn-lg">Start Exploring</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

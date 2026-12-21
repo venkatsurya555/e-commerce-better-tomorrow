@@ -1,0 +1,66 @@
+<article class="product-card">
+  <div class="product-card-media">
+    <a href="{{ product.get_absolute_url }}" aria-label="{{ product.name }}">
+      <img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy" />
+    </a>
+
+    <div class="product-badges">
+      {% if not product.in_stock %}
+        <span class="product-badge product-badge--muted">Sold Out</span>
+      {% elif product.has_discount %}
+        <span class="product-badge product-badge--orange">−{{ product.discount_percentage }}%</span>
+      {% elif product.badge_label %}
+        <span class="product-badge {% if product.badge_label == 'Trending' %}product-badge--rose{% elif product.badge_label == 'Limited' %}product-badge--orange{% endif %}">
+          {{ product.badge_label }}
+        </span>
+      {% endif %}
+    </div>
+
+    <button type="button" class="wishlist-btn" data-wishlist-btn="{{ product.pk }}" aria-label="Save {{ product.name }} to favorites">
+      <i data-lucide="heart"></i>
+    </button>
+
+    <div class="quick-add-bar">
+      {% if product.in_stock %}
+        <form action="{% url 'cart:add' product.pk %}" method="post" data-add-to-cart-form>
+          {% csrf_token %}
+          <input type="hidden" name="quantity" value="1" />
+          <button type="submit" class="btn btn-primary btn-sm btn-block">
+            <i data-lucide="plus"></i> Quick Add
+          </button>
+        </form>
+      {% else %}
+        <a href="{{ product.get_absolute_url }}" class="btn btn-secondary btn-sm btn-block">View Details</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="product-card-body">
+    <div class="product-card-meta">
+      <span class="product-card-cat">{{ product.category.name }}</span>
+      <span class="product-rating" aria-label="Rated {{ product.rating }} out of 5">
+        <i data-lucide="star"></i> {{ product.rating }}
+      </span>
+    </div>
+
+    <h3 class="product-card-title">
+      <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+    </h3>
+
+    <div class="product-card-footer">
+      <div class="price-wrap">
+        <span class="price-current">${{ product.price }}</span>
+        {% if product.has_discount %}
+          <span class="price-compare">${{ product.compare_at_price }}</span>
+        {% endif %}
+      </div>
+      {% if not product.in_stock %}
+        <span class="stock-label stock-label--out">Out of Stock</span>
+      {% elif product.low_stock %}
+        <span class="stock-label stock-label--low">Only {{ product.stock }} left</span>
+      {% else %}
+        <span class="stock-label stock-label--in">In Stock</span>
+      {% endif %}
+    </div>
+  </div>
+</article>

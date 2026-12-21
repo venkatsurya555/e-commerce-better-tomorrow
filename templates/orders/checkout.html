@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Checkout — POMELO{% endblock %}
+
+{% block content %}
+<section class="catalog-header">
+  <div class="container">
+    <span class="pill-tag pill-tag--blush">Secure Demo Checkout</span>
+    <h1>Complete your <span class="editorial-italic">order</span></h1>
+  </div>
+</section>
+
+<div class="container">
+  <div class="checkout-layout">
+    <!-- Checkout Form -->
+    <form method="post" action="{% url 'orders:checkout' %}" class="form-panel" id="checkout-form" novalidate>
+      {% csrf_token %}
+      <h2>1. Delivery Details</h2>
+
+      <div class="form-grid">
+        <div class="form-group form-group--full">
+          <label for="customer_name">Full Name *</label>
+          <input id="customer_name" name="customer_name" type="text" required
+                 value="{{ form_data.customer_name }}"
+                 class="form-control {% if errors.customer_name %}is-invalid{% endif %}"
+                 placeholder="Aarav Kapoor" />
+          {% if errors.customer_name %}<span class="field-error">{{ errors.customer_name }}</span>{% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input id="email" name="email" type="email" required
+                 value="{{ form_data.email }}"
+                 class="form-control {% if errors.email %}is-invalid{% endif %}"
+                 placeholder="aarav@example.com" />
+          {% if errors.email %}<span class="field-error">{{ errors.email }}</span>{% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input id="phone" name="phone" type="tel" required
+                 value="{{ form_data.phone }}"
+                 class="form-control {% if errors.phone %}is-invalid{% endif %}"
+                 placeholder="+1 555 234 5678" />
+          {% if errors.phone %}<span class="field-error">{{ errors.phone }}</span>{% endif %}
+        </div>
+
+        <div class="form-group form-group--full">
+          <label for="delivery_address">House / Building Address *</label>
+          <input id="delivery_address" name="delivery_address" type="text" required
+                 value="{{ form_data.delivery_address }}"
+                 class="form-control {% if errors.delivery_address %}is-invalid{% endif %}"
+                 placeholder="42 Blossom Lane, Apt 3B" />
+          {% if errors.delivery_address %}<span class="field-error">{{ errors.delivery_address }}</span>{% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="city">City *</label>
+          <input id="city" name="city" type="text" required
+                 value="{{ form_data.city }}"
+                 class="form-control {% if errors.city %}is-invalid{% endif %}"
+                 placeholder="Austin" />
+          {% if errors.city %}<span class="field-error">{{ errors.city }}</span>{% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="state">State / Region *</label>
+          <input id="state" name="state" type="text" required
+                 value="{{ form_data.state }}"
+                 class="form-control {% if errors.state %}is-invalid{% endif %}"
+                 placeholder="Texas" />
+          {% if errors.state %}<span class="field-error">{{ errors.state }}</span>{% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="postal_code">Postal Code *</label>
+          <input id="postal_code" name="postal_code" type="text" required
+                 value="{{ form_data.postal_code }}"
+                 class="form-control {% if errors.postal_code %}is-invalid{% endif %}"
+                 placeholder="78701" />
+          {% if errors.postal_code %}<span class="field-error">{{ errors.postal_code }}</span>{% endif %}
+        </div>
+      </div>
+
+      <h2 style="margin-top:2.2rem;">2. Payment Method <small style="font-size:0.78rem;color:var(--color-ink-muted);font-weight:500;">(Demo Only — No Real Cards)</small></h2>
+      <div class="payment-options">
+        <label class="payment-option {% if form_data.payment_method == 'cod' or not form_data.payment_method %}is-selected{% endif %}" data-payment-card>
+          <input type="radio" name="payment_method" value="cod" {% if form_data.payment_method == 'cod' or not form_data.payment_method %}checked{% endif %} />
+          <strong><i data-lucide="banknote" width="16" height="16" style="vertical-align:-3px;"></i> Cash on Delivery</strong>
+          <span>Pay when your parcel arrives safely.</span>
+        </label>
+
+        <label class="payment-option {% if form_data.payment_method == 'demo_online' %}is-selected{% endif %}" data-payment-card>
+          <input type="radio" name="payment_method" value="demo_online" {% if form_data.payment_method == 'demo_online' %}checked{% endif %} />
+          <strong><i data-lucide="sparkles" width="16" height="16" style="vertical-align:-3px;"></i> Demo Online Payment</strong>
+          <span>Simulated instant approval — no charges.</span>
+        </label>
+      </div>
+      {% if errors.payment_method %}<span class="field-error" style="display:block;margin-top:0.5rem;">{{ errors.payment_method }}</span>{% endif %}
+
+      <div style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:0.9rem;align-items:center;">
+        <button type="submit" class="btn btn-primary btn-lg" style="flex:1;min-width:220px;">
+          Place Order · ${{ cart.total }} <i data-lucide="check-circle-2"></i>
+        </button>
+        <a href="{% url 'cart:detail' %}" class="btn btn-ghost">Back to Bag</a>
+      </div>
+    </form>
+
+    <!-- Order Summary Sidebar -->
+    <aside class="summary-card">
+      <h2>Order Summary ({{ cart.item_count }})</h2>
+
+      <div style="display:flex;flex-direction:column;gap:0.85rem;margin-bottom:1.25rem;max-height:320px;overflow-y:auto;">
+        {% for item in cart.items %}
+          <div style="display:flex;align-items:center;gap:0.8rem;">
+            <img src="{{ item.image_url }}" alt="{{ item.name }}" style="width:56px;height:56px;border-radius:10px;border:1.5px solid var(--color-line-strong);object-fit:cover;" />
+            <div style="flex:1;min-width:0;">
+              <strong style="font-family:var(--font-display);font-size:0.92rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.name }}</strong>
+              <span style="font-size:0.82rem;color:var(--color-ink-muted);">Qty {{ item.quantity }} × ${{ item.unit_price }}</span>
+            </div>
+            <strong class="tabular-nums" style="font-family:var(--font-display);">${{ item.line_total }}</strong>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <strong class="tabular-nums">${{ cart.subtotal }}</strong>
+      </div>
+      <div class="summary-row">
+        <span>Delivery Fee</span>
+        <strong class="tabular-nums">{% if cart.delivery_fee == 0 %}FREE{% else %}${{ cart.delivery_fee }}{% endif %}</strong>
+      </div>
+      <div class="summary-row summary-row--total">
+        <span>Total Due</span>
+        <span class="tabular-nums">${{ cart.total }}</span>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/checkout.js' %}" defer></script>
+{% endblock %}

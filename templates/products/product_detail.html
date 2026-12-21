@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ product.name }} — POMELO{% endblock %}
+
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{% url 'core:home' %}">Home</a>
+    <span>/</span>
+    <a href="{% url 'products:list' %}">Shop</a>
+    <span>/</span>
+    <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a>
+    <span>/</span>
+    <span style="color:var(--color-ink);font-weight:600;">{{ product.name }}</span>
+  </nav>
+
+  <div class="detail-grid">
+    <!-- Gallery -->
+    <div class="detail-gallery" data-hero-reveal>
+      <div class="detail-main-image">
+        <img id="detail-main-img" src="{{ product.image_url }}" alt="{{ product.name }}" style="transition:opacity 0.2s ease, transform 0.2s ease;" />
+      </div>
+      <div class="detail-thumbs">
+        <button type="button" class="detail-thumb is-active" data-gallery-thumb="{{ product.image_url }}" aria-label="View product front">
+          <img src="{{ product.image_url }}" alt="{{ product.name }} view 1" />
+        </button>
+        <button type="button" class="detail-thumb" data-gallery-thumb="{% static 'images/hero_editorial.jpg' %}" aria-label="View in studio context">
+          <img src="{% static 'images/hero_editorial.jpg' %}" alt="Studio styling context" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="detail-info" data-hero-reveal>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+        <a href="{{ product.category.get_absolute_url }}" class="pill-tag pill-tag--blush">{{ product.category.name }}</a>
+        {% if product.badge_label %}
+          <span class="pill-tag {% if not product.in_stock %}pill-tag--ivory{% endif %}">{{ product.badge_label }}</span>
+        {% endif %}
+      </div>
+
+      <h1>{{ product.name }}</h1>
+
+      <div class="detail-rating-row">
+        <span class="product-rating" style="font-size:0.96rem;">
+          <i data-lucide="star"></i> {{ product.rating }}
+        </span>
+        <span style="color:var(--color-ink-muted);font-size:0.9rem;">({{ product.review_count }} studio reviews)</span>
+        <span>·</span>
+        {% if not product.in_stock %}
+          <span class="stock-label stock-label--out">Out of Stock</span>
+        {% elif product.low_stock %}
+          <span class="stock-label stock-label--low">Only {{ product.stock }} left</span>
+        {% else %}
+          <span class="stock-label stock-label--in">{{ product.stock }} available</span>
+        {% endif %}
+      </div>
+
+      <div class="detail-price-row">
+        <span class="detail-price tabular-nums">${{ product.price }}</span>
+        {% if product.has_discount %}
+          <span class="price-compare" style="font-size:1.15rem;">${{ product.compare_at_price }}</span>
+          <span class="product-badge product-badge--orange">Save {{ product.discount_percentage }}%</span>
+        {% endif %}
+      </div>
+
+      <p class="detail-description">{{ product.description }}</p>
+
+      {% if product.in_stock %}
+        <form action="{% url 'cart:add' product.pk %}" method="post" class="detail-actions" data-add-to-cart-form>
+          {% csrf_token %}
+          <div class="qty-stepper" aria-label="Quantity selector">
+            <button type="button" data-stepper-btn="-1" aria-label="Decrease quantity">−</button>
+            <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" aria-label="Quantity" />
+            <button type="button" data-stepper-btn="1" aria-label="Increase quantity">+</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="flex:1;min-width:160px;">
+            <i data-lucide="shopping-bag"></i> Add to Bag
+          </button>
+
+          <button type="button" class="btn btn-secondary" style="width:52px;height:52px;padding:0;flex:0 0 52px;" data-wishlist-btn="{{ product.pk }}" aria-label="Save to favorites">
+            <i data-lucide="heart"></i>
+          </button>
+        </form>
+      {% else %}
+        <div class="detail-actions">
+          <button type="button" class="btn btn-secondary btn-lg" disabled style="flex:1;">
+            Currently Out of Stock
+          </button>
+          <button type="button" class="btn btn-secondary" style="width:52px;height:52px;padding:0;flex:0 0 52px;" data-wishlist-btn="{{ product.pk }}" aria-label="Save to favorites">
+            <i data-lucide="heart"></i>
+          </button>
+        </div>
+      {% endif %}
+
+      <div class="detail-specs">
+        {% if product.material_notes %}
+          <div class="spec-row">
+            <strong>Materials</strong>
+            <span>{{ product.material_notes }}</span>
+          </div>
+        {% endif %}
+        {% if product.dimensions %}
+          <div class="spec-row">
+            <strong>Dimensions</strong>
+            <span>{{ product.dimensions }}</span>
+          </div>
+        {% endif %}
+        <div class="spec-row">
+          <strong>Delivery</strong>
+          <span>Free over ${{ free_shipping_threshold }} (otherwise ${{ standard_delivery_fee }})</span>
+        </div>
+        <div class="spec-row">
+          <strong>Dispatch</strong>
+          <span>Ships from our studio within 24 hours</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if related_products %}
+  <section class="section section--blush">
+    <div class="container">
+      <div class="section-header" data-scroll-reveal>
+        <div>
+          <span class="pill-tag">Pairs Beautifully With</span>
+          <h2 class="section-title">Related <span class="editorial-italic">objects</span></h2>
+        </div>
+        <a href="{% url 'products:list' %}" class="btn btn-secondary btn-sm">View All</a>
+      </div>
+      <div class="products-grid" data-stagger-grid>
+        {% for item in related_products %}
+          {% include "includes/product_card.html" with product=item %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

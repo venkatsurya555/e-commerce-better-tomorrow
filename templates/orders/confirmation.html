@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Order Confirmed {{ order.order_id }} — POMELO{% endblock %}
+
+{% block content %}
+<div class="container confirmation-wrap">
+  <div class="confirmation-card" data-hero-reveal>
+    <div style="text-align:center;">
+      <div class="success-badge-circle" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+          <path class="checkmark-path" d="M10 22L18 30L33 13" stroke="#1E1816" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);letter-spacing:-0.03em;">
+        Thank you, <span class="editorial-italic">{{ order.customer_name }}!</span>
+      </h1>
+      <p style="color:var(--color-ink-soft);margin-top:0.5rem;">
+        Your order is confirmed and our studio is preparing your objects with care.
+      </p>
+
+      <div class="order-id-pill">
+        <i data-lucide="package-check" width="17" height="17"></i>
+        <span>Order ID: {{ order.order_id }}</span>
+      </div>
+    </div>
+
+    <div class="confirm-meta-grid">
+      <div>
+        <h4>Customer Details</h4>
+        <p><strong>{{ order.customer_name }}</strong></p>
+        <p>{{ order.email }}</p>
+        <p>{{ order.phone }}</p>
+      </div>
+      <div>
+        <h4>Delivery Address</h4>
+        <p>{{ order.delivery_address }}</p>
+        <p>{{ order.city }}, {{ order.state }} {{ order.postal_code }}</p>
+      </div>
+      <div>
+        <h4>Payment Status</h4>
+        <p><span class="pill-tag" style="font-size:0.7rem;">{{ order.get_payment_status_display }}</span></p>
+        <p style="margin-top:0.35rem;font-size:0.88rem;color:var(--color-ink-muted);">{{ order.get_payment_method_display }}</p>
+      </div>
+      <div>
+        <h4>Order Status</h4>
+        <p><span class="pill-tag pill-tag--blush" style="font-size:0.7rem;">{{ order.get_order_status_display }}</span></p>
+        <p style="margin-top:0.35rem;font-size:0.88rem;color:var(--color-ink-muted);">{{ order.created_at|date:"M d, Y · H:i" }}</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);margin-bottom:0.75rem;">Ordered Items</h3>
+    <table class="confirm-items-table">
+      <thead>
+        <tr>
+          <th>Object</th>
+          <th>Qty</th>
+          <th>Unit</th>
+          <th>Line Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in order.items.all %}
+          <tr>
+            <td><strong>{{ item.product_name_snapshot }}</strong></td>
+            <td class="tabular-nums">{{ item.quantity }}</td>
+            <td class="tabular-nums">${{ item.unit_price_snapshot }}</td>
+            <td class="tabular-nums"><strong>${{ item.line_total }}</strong></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div style="max-width:320px;margin-left:auto;">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <strong class="tabular-nums">${{ order.subtotal }}</strong>
+      </div>
+      <div class="summary-row">
+        <span>Delivery Fee</span>
+        <strong class="tabular-nums">{% if order.delivery_fee == 0 %}FREE{% else %}${{ order.delivery_fee }}{% endif %}</strong>
+      </div>
+      <div class="summary-row summary-row--total">
+        <span>Final Total</span>
+        <span class="tabular-nums">${{ order.total }}</span>
+      </div>
+    </div>
+
+    <div style="margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:0.9rem;justify-content:center;">
+      <a href="{% url 'products:list' %}" class="btn btn-primary btn-lg">
+        Continue Shopping <i data-lucide="arrow-right"></i>
+      </a>
+      <a href="{% url 'orders:detail' order.order_id %}" class="btn btn-secondary btn-lg">
+        <i data-lucide="receipt" width="18" height="18"></i> View Order Details
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

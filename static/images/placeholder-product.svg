@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#EBE9E1"/>
+  <circle cx="300" cy="270" r="145" fill="#FFA2B6" fill-opacity="0.55"/>
+  <path d="M180 390C180 323.726 233.726 270 300 270C366.274 270 420 323.726 420 390V430H180V390Z" fill="#E43D12"/>
+  <circle cx="300" cy="185" r="42" fill="#EFB11D"/>
+  <text x="300" y="505" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="#1F1918">POMELO</text>
+</svg>
